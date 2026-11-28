@@ -1,4 +1,4 @@
-Plugin-Version: 1.2.2
+Plugin-Version: 1.2.3
 Plugin-Class: org.gameyfin.plugins.metadata.igdb.IgdbPlugin
 Plugin-Id: org.gameyfin.plugins.metadata.igdb
 Plugin-Name: IGDB Metadata
@@ -8,4 +8,4 @@ Plugin-Description: Fetches metadata from IGDB.<br>
 Plugin-Author: grimsi
 Plugin-License: MIT
 Plugin-Url: https://github.com/gameyfin/plugin-igdb-metadata
-Plugin-Requires: >=2.7.0
+Plugin-Requires: >=2.8.0

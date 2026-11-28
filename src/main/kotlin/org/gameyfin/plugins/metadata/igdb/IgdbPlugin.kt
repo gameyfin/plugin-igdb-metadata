@@ -137,6 +137,7 @@ class IgdbPlugin(context: PluginContext) : ConfigurableGameyfinPlugin(context) {
                 "genres.name",
                 "keywords.slug",
                 "keywords.name",
+                "collections.name",
                 "themes.slug",
                 "themes.name",
                 "player_perspectives.slug",
@@ -208,7 +209,7 @@ class IgdbPlugin(context: PluginContext) : ConfigurableGameyfinPlugin(context) {
             return decorated.get()
         }
 
-        private fun toGameMetadata(game: Game, platformFilter: Set<Platform>?): GameMetadata {
+        internal fun toGameMetadata(game: Game, platformFilter: Set<Platform>?): GameMetadata {
             val supportedPlatforms = game.platformsList.map { PlatformMapper.toGameyfin(it.slug) }
             val filteredPlatforms = platformFilter?.let { filter -> supportedPlatforms.filter { it in filter } }
                 ?: supportedPlatforms
@@ -236,7 +237,8 @@ class IgdbPlugin(context: PluginContext) : ConfigurableGameyfinPlugin(context) {
                     .filter { it.name.equals("trailer", ignoreCase = true) }
                     .map { MediaMapper.video(it) }.toSet(),
                 features = GameFeatureMapper.gameFeatures(game),
-                perspectives = game.playerPerspectivesList.map { PlayerPerspectiveMapper.playerPerspective(it) }.toSet()
+                perspectives = game.playerPerspectivesList.map { PlayerPerspectiveMapper.playerPerspective(it) }.toSet(),
+                series = game.collectionsList.map { it.name.trim() }.filter { it.isNotEmpty() }.toSet().ifEmpty { null }
             )
         }
     }
